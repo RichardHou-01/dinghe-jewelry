@@ -322,6 +322,59 @@ em{font-style:italic}
 .col-label>span svg{width:14px;height:14px;transition:transform .4s var(--ease)}
 .col-tile:hover .col-label>span svg{transform:translateX(4px)}
 
+/* ---------- film ---------- */
+.film{
+  background:#080807;color:var(--ivory);
+  padding:calc(clamp(56px,7vw,96px) * var(--site-space,1)) 0 calc(clamp(56px,7vw,96px) * var(--site-space,1));
+}
+.film-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:16px}
+.film-head .eyebrow{color:rgba(244,241,233,.52)}
+.film-clock{font-size:10px;letter-spacing:.22em;color:rgba(244,241,233,.42);font-variant-numeric:tabular-nums}
+.film-frame{position:relative;margin:0;background:#000;overflow:hidden;isolation:isolate;cursor:pointer}
+.film-video{display:block;width:100%;height:auto;max-height:min(86vh,880px);object-fit:cover;background:#000}
+.film-frame::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(244,241,233,.08);
+  background:linear-gradient(180deg,rgba(8,8,7,.3),transparent 15%,transparent 80%,rgba(8,8,7,.42));
+}
+.film-sound{
+  position:absolute;top:18px;right:18px;z-index:3;
+  display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 15px;
+  border:1px solid rgba(244,241,233,.3);border-radius:999px;
+  background:rgba(10,10,9,.34);color:var(--ivory);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;
+  transition:background var(--m-mid) var(--ease),border-color var(--m-mid) var(--ease);
+}
+.film-sound:hover{background:rgba(244,241,233,.14);border-color:rgba(244,241,233,.6)}
+.film-sound svg{width:15px;height:15px}
+.film-sound .ico-on{display:none}
+.film-sound[aria-pressed="true"] .ico-on{display:block}
+.film-sound[aria-pressed="true"] .ico-off{display:none}
+.film-sound[aria-pressed="true"]{border-color:rgba(199,161,92,.75);color:var(--gold)}
+.film-play{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;
+  width:78px;height:78px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid rgba(244,241,233,.5);background:rgba(10,10,9,.34);color:var(--ivory);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:background var(--m-mid) var(--ease),transform var(--m-mid) var(--ease);
+}
+.film-play svg{width:22px;height:22px;margin-left:3px}
+.film-play:hover{background:rgba(244,241,233,.16);transform:translate(-50%,-50%) scale(1.05)}
+.film-meta{
+  display:grid;grid-template-columns:1fr .92fr;align-items:end;
+  gap:clamp(24px,5vw,80px);padding-top:calc(clamp(26px,3.4vw,44px) * var(--site-space,1));
+}
+.film-title{
+  font-family:var(--serif);font-weight:400;
+  font-size:calc(clamp(44px,5.6vw,84px) * var(--site-type,1));line-height:.95;letter-spacing:-.02em;
+}
+.film-title em{font-weight:400;color:transparent;-webkit-text-stroke:1px rgba(244,241,233,.58)}
+.film-side{display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-bottom:6px}
+.film-side>p{max-width:420px;font-size:13.5px;line-height:1.75;color:rgba(244,241,233,.6)}
+.film-actions{display:flex;align-items:center;gap:20px}
+.film-price{font-family:var(--serif);font-size:18px;color:rgba(244,241,233,.78)}
+
 /* ---------- craft ---------- */
 .craft{background:var(--ink);color:var(--ivory);display:grid;grid-template-columns:1.05fr .95fr;min-height:760px}
 .craft-media{position:relative;overflow:hidden;min-height:520px}
@@ -650,6 +703,8 @@ em{font-style:italic}
   .craft{grid-template-columns:1fr}
   .craft-media{min-height:56vh}
   .craft-copy{padding:56px 28px 72px}
+  .film-video{max-height:64vh}
+  .film-meta{grid-template-columns:1fr;align-items:start;gap:26px}
   .p-grid{grid-template-columns:repeat(2,1fr)}
   .look-grid{grid-template-columns:1fr 1fr}
   .look-a{grid-column:1/-1;height:64vh}
@@ -687,6 +742,12 @@ em{font-style:italic}
   .rail-track .p-card{flex-basis:min(72vw,300px)}
   .col-grid{grid-template-columns:1fr;gap:10px}
   .col-tile,.col-tile:last-child{height:58vh;grid-column:auto}
+  .film{padding:44px 0 52px}
+  .film-video{max-height:58vh;object-position:38% 50%}
+  .film-sound{top:12px;right:12px;height:36px;padding:0 12px}
+  .film-sound span{display:none}
+  .film-play{width:64px;height:64px}
+  .film-title{font-size:calc(clamp(38px,11vw,52px) * var(--site-type,1))}
   .craft-media{min-height:48vh}
   .craft-stats{gap:10px}
   .vault-head{flex-direction:column;align-items:flex-start}

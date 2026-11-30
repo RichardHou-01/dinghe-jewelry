@@ -565,6 +565,57 @@
   });
 
   /* ------------------------------------------------------------
+     Film: ambient autoplay, sound toggle, off-screen pause
+     ------------------------------------------------------------ */
+  const film = $('[data-film-video]');
+  if (film) {
+    const frame = film.closest('.film-frame');
+    const soundBtn = $('[data-film-sound]');
+    const playBtn = $('[data-film-play]');
+    const timeEl = $('[data-film-time]');
+
+    const setSound = (on) => {
+      film.muted = !on;
+      soundBtn.setAttribute('aria-pressed', String(on));
+      soundBtn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
+    };
+    setSound(false);
+    soundBtn.addEventListener('click', () => {
+      setSound(film.muted);
+      if (!film.paused) return;
+      film.play().catch(() => {});
+    });
+
+    const setPaused = (p) => {
+      frame.classList.toggle('is-paused', p);
+      playBtn.hidden = !p;
+    };
+    playBtn.addEventListener('click', () => film.play().catch(() => {}));
+    film.addEventListener('click', () => {
+      if (film.paused) film.play().catch(() => {});
+      else film.pause();
+    });
+    film.addEventListener('play', () => setPaused(false));
+    film.addEventListener('pause', () => setPaused(true));
+    film.addEventListener('timeupdate', () => {
+      timeEl.textContent = '00:' + String(Math.floor(film.currentTime)).padStart(2, '0');
+    });
+
+    if (reduced) {
+      film.autoplay = false;
+      film.pause();
+      setPaused(true);
+    } else if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) film.play().catch(() => setPaused(true));
+          else film.pause();
+        });
+      }, { threshold: 0.25 }).observe(frame);
+    }
+  }
+
+  /* ------------------------------------------------------------
      Newsletter
      ------------------------------------------------------------ */
   const newsForm = $('[data-news-form]');
